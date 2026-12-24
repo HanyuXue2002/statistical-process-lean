@@ -1,4 +1,53 @@
-# Lean formalization of the strict path model
+# Statistical processes and generalized braiding in Lean
+
+This repository contains two Lean libraries. [Braiding.lean](Braiding.lean)
+collects the mathematical results used in *Gauge-Time Duality and the
+Classification of Finite Symmetries*. [Formalization.lean](Formalization.lean)
+remains the entry point for the strict path model and the sphere transport
+isomorphism on which the new proofs build.
+
+## Generalized braiding
+
+The theorem numbers refer to the manuscript. Each link opens a Lean source
+file. See the [proof guide in Chinese](Braiding.md) for the exact hypotheses,
+intermediate constructions, and a map from the notation to the code.
+
+| Theorem | Result | Lean declarations |
+| --- | --- | --- |
+| 2.1 | Unique expansion and the reverse commutant | [`Regular.Cocycle.elementary_hopping_algebra`](Braiding/Regular.lean) |
+| 2.7 | Independence of the initial state on the vacuum orbit | [`Vacuum.scalar`](Braiding/Vacuum.lean) |
+| 2.8 | Classification, strictification, and finite detection | [`Vacuum.label`, `strict_iff`, `finite_detection`](Braiding/Vacuum.lean) |
+| 3.1 | Mutual commutants and the antilinear star isomorphism | [`Regular.Cocycle.dual_operator_algebras`](Braiding/Regular.lean) |
+| 4.1 | Classification and detection of conserved flows on a polyhedral mesh | [`PolyFlow.rationalClassification`](Braiding/PolyFlow.lean) |
+| 5.5 | Regional transport on any finite good cover, including non-induced subcomplexes | [`Cover.goodClassification`, `goodClassification_mk`, `good_unique_standard`](Braiding/GoodCover.lean) |
+| 5.6 | Classification by the difference of prism integrals, naturality and local detection | [`Interval.sphereIntegralIso`](Braiding/PrismIdentification.lean), [groups and coefficients](Braiding/PrismNatural.lean), [ordered embeddings](Braiding/PrismSpatial.lean), [detection](Braiding/LadderDetection.lean) |
+
+The operator-algebra results use finite matrices. The flow results take
+the indicated incidence or link data as inputs. The proofs do not establish
+physical circuit-depth estimates or transitivity of stable FDQC equivalence.
+
+## Checking the proofs
+
+The repository pins the Lean toolchain and Mathlib revision. From the
+repository root, run `lake build` to build both libraries, or use
+
+```sh
+lake build Braiding
+lake env lean Braiding.lean
+```
+
+The second command prints the axiom dependencies of 197 declarations.
+The [recorded audit](verification.txt) uses only `propext`,
+`Classical.choice`, and `Quot.sound`. With PowerShell, `./build.ps1`
+builds the libraries and checks the reports against that list.
+
+The existing [sphere transport entry point](Formalization/Transport.lean)
+and its [original revision](https://github.com/HanyuXue2002/statistical-process-lean/tree/eb1f7ddb18a8e6eac02e5eb6a7cdf15f7a9c814a)
+remain available. The sections below describe that earlier development.
+
+---
+
+## Lean formalization of the strict path model
 
 This project formalizes the strict path algebra underlying Sections 2--4 of
 `general_sphere_T_syzygy_zh.tex`.  The concrete Section 2 comparison and the

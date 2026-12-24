@@ -1,7 +1,7 @@
 name = "formalization"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Formalization"]
+defaultTargets = ["Formalization", "Braiding"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -22,3 +22,11 @@ name = "DifferentialGeometry"
 srcDir = "vendor/finite-simplicial-homology"
 globs = ["DifferentialGeometry.+"]
 roots = ["DifferentialGeometry.Topology.SimplicialSet.FiniteRealizationHomology", "DifferentialGeometry.Topology.LocalDegree.SphereVanishing", "DifferentialGeometry.Topology.LocalDegree.SphereGenerator"]
+
+[[lean_lib]]
+name = "Braiding"
+# Match the Lean options used by the stand-alone Braiding proofs.
+[lean_lib.leanOptions]
+relaxedAutoImplicit = true
+maxSynthPendingDepth = 1
+weak.linter.mathlibStandardSet = false
